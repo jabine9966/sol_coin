@@ -1,0 +1,78 @@
+name: SOL Whale Watch
+
+# Cycles are aligned to whole clock times (UTC):
+#   30m -> every hour at :00 and :30   (cron 0,30 * * * *)
+#   2h  -> minute 00 of even hours     (cron 0 */2 * * *)
+#   4h  -> minute 00 of hours % 4 == 0 (cron 0 */4 * * *)
+#   8h  -> minute 00 of hours % 8 == 0 (cron 0 */8 * * *)
+# A single workflow fires every 30 minutes; scripts/monitor_whales.py floors
+# the actual start time to the nearest :00/:30 boundary and tags which cycles
+# are due, which avoids concurrent commits when several cycles coincide.
+
+on:
+  schedule:
+    - cron: "0,30 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode"
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - scan
+          - monitor
+      force_interval:
+        description: "Cycle tag(s) for this manual run"
+        type: choice
+        required: true
+        default: auto
+        options:
+          - auto
+          - all
+          - 30m
+          - 2h
+          - 4h
+          - 8h
+
+permissions:
+  contents: write
+
+concurrency:
+  group: whale-monitor
+  cancel-in-progress: false
+
+jobs:
+  whale-monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan and monitor SOL whales
+        env:
+          TSPY_API_KEY: ${{ secrets.TSPY_API_KEY }}
+        run: |
+          python3 scripts/monitor_whales.py \
+            --mode "${{ inputs.mode || 'all' }}" \
+            --force-interval "${{ inputs.force_interval || 'auto' }}"
+
+      - name: Commit monitoring results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data/whale_registry.json data/whale_positions.md data/monitoring_history.jsonl
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          git commit -m "whale-monitor: scan/monitor run ${TS} [skip ci]"
+          git push

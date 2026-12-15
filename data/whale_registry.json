@@ -1,12 +1,14 @@
 {
-  "schema_version": 2,
-  "purpose": "SOL perpetual open whale positions baseline from TraderSpy",
+  "schema_version": 3,
+  "purpose": "SOL perpetual whale positions tracked by GitHub Actions (normalized notional)",
   "threshold": {
-    "metric": "position_notional_usdt",
+    "metric": "position_notional_usdt_normalized",
     "operator": ">",
-    "value": 500000
+    "value": 500000,
+    "reference_price_usdt": 55.089,
+    "reference_price_source": "Hyperliquid markPx"
   },
-  "notional_calculation": "size * mark_price",
+  "notional_calculation": "abs(size) * reference_price_usdt",
   "scan_date": "2026-12-15",
   "scan_scope": {
     "symbol": "SOL",
@@ -17,19 +19,17 @@
       "bybit",
       "okx"
     ],
-    "records_scanned": 97
+    "records_scanned": 95
   },
   "qualifying_position_rows": 21,
-  "long_position_rows": 12,
-  "short_position_rows": 9,
-  "aggregate_notional_usdt": 85924515.4,
+  "long_position_rows": 11,
+  "short_position_rows": 10,
+  "aggregate_notional_usdt": 79757310.46,
   "caveats": [
-    "Hyperliquid account_id values are wallet addresses; Binance and OKX identifiers are TraderSpy trader/account IDs, not on-chain wallet addresses.",
-    "Rows represent positions; deduplicate by exchange + account_id before account-level aggregation.",
-    "Notional uses each returned row's mark_price. Mark prices vary materially across records and have not been normalized.",
-    "unrealized_pnl is copied from TraderSpy response and is not realized profit or loss.",
-    "Snapshot is static; subsequent scans are required to detect position changes.",
-    "2026-12-15 recheck with TraderSpy REST API + Hyperliquid public API: 3 Binance rows (4861739502134054400, 4656258462790739456, 5283295835373227521) removed because their notional at the current SOL price (~55 USDT) fell below 500,000 USDT; their stored mark_price values (82.88 / 89.38 / 81.44) are stale vs the current market. Remaining notionals keep the original per-row mark_price basis; aggregate_notional_usdt is the sum of remaining stored notionals."
+    "Notional uses one normalized reference SOL price per run for every venue; per-row TraderSpy mark prices are stale for some Binance rows and are not used for the threshold.",
+    "Hyperliquid account_id values are wallet addresses checked via the official Hyperliquid API; Binance/OKX identifiers are TraderSpy trader IDs matched in the positions feed.",
+    "unrealized_pnl is copied from the source response and is not realized profit or loss.",
+    "Aligned cycle times: timestamps are floored to the nearest :00/:30 (UTC) boundary; 2h/4h/8h cycles fire at minute 00 when the hour is divisible by the cycle."
   ],
   "accounts": [
     {
@@ -37,30 +37,70 @@
       "account_id": "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74",
       "side": "LONG",
       "size": 383265.08,
-      "mark_price": 55.46,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 3,
-      "unrealized_pnl": -5761620.72938,
-      "notional_usdt": 21255881.34
+      "unrealized_pnl": -5903428.80898,
+      "notional_usdt": 21113689.99,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
       "side": "SHORT",
       "size": 245000.19,
-      "mark_price": 55.558,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": 9954798.077102,
-      "notional_usdt": 13611720.56
+      "unrealized_pnl": 10069458.166022,
+      "notional_usdt": 13496815.47,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x9c89f595f5515609ad61f6fda94beff85ae6600e",
       "side": "LONG",
       "size": 189472.5,
-      "mark_price": 55.487,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": -11315754.65362,
-      "notional_usdt": 10513260.61
+      "unrealized_pnl": -11391373.12837,
+      "notional_usdt": 10437850.55,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0xb581d667c53fd8a50bf7ffd817be0e62daa16f4f",
+      "side": "LONG",
+      "size": 100000.0,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
+      "leverage": 3,
+      "unrealized_pnl": -5772009.14355,
+      "notional_usdt": 5508900.0,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
+      "side": "SHORT",
+      "size": 74629.01,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
+      "leverage": 20,
+      "unrealized_pnl": 1710732.929346,
+      "notional_usdt": 4111237.53,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "binance",
@@ -68,59 +108,97 @@
       "side": "LONG",
       "size": 58239.04,
       "mark_price": 104.09,
+      "reference_price_usdt": 55.089,
       "leverage": 10,
       "unrealized_pnl": -422068.64225549,
-      "notional_usdt": 6062101.67
-    },
-    {
-      "exchange": "hyperliquid",
-      "account_id": "0xb581d667c53fd8a50bf7ffd817be0e62daa16f4f",
-      "side": "LONG",
-      "size": 100000,
-      "mark_price": 55.53,
-      "leverage": 3,
-      "unrealized_pnl": -5727709.14355,
-      "notional_usdt": 5553000
-    },
-    {
-      "exchange": "hyperliquid",
-      "account_id": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
-      "side": "SHORT",
-      "size": 73853.5,
-      "mark_price": 55.544,
-      "leverage": 20,
-      "unrealized_pnl": 1694830.465849,
-      "notional_usdt": 4102118.8
+      "notional_usdt": 3208330.47,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xc26cbb6483229e0d0f9a1cab675271eda535b8f4",
       "side": "LONG",
       "size": 46391.57,
-      "mark_price": 55.673,
-      "leverage": 2,
-      "unrealized_pnl": -126267.981106,
-      "notional_usdt": 2582757.88
-    },
-    {
-      "exchange": "hyperliquid",
-      "account_id": "0x99466e1f59811cce3f71a8fa8bf3430ec367f6b9",
-      "side": "LONG",
-      "size": 45950.82,
-      "mark_price": 55.64,
-      "leverage": 20,
-      "unrealized_pnl": -625786.785799,
-      "notional_usdt": 2556703.62
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
+      "leverage": 6,
+      "unrealized_pnl": -153778.182116,
+      "notional_usdt": 2555665.2,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x2d23b731e5f04996a2dfdbe434c7d922afdb5e00",
       "side": "SHORT",
       "size": 43056.15,
-      "mark_price": 55.558,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": 195417.66202,
-      "notional_usdt": 2392113.58
+      "unrealized_pnl": 216429.06322,
+      "notional_usdt": 2371920.25,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0x77662182fbcc368f94a1dcfd55cacffc1ec10471",
+      "side": "SHORT",
+      "size": 36085.92,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
+      "leverage": 20,
+      "unrealized_pnl": 27076.88009,
+      "notional_usdt": 1987937.25,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "okx",
+      "account_id": "91CCB52B97C20FA2",
+      "side": "LONG",
+      "size": 35327.41,
+      "mark_price": 55.06,
+      "reference_price_usdt": 55.089,
+      "leverage": 10,
+      "unrealized_pnl": -111524.53550000001,
+      "notional_usdt": 1946151.69,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0x99466e1f59811cce3f71a8fa8bf3430ec367f6b9",
+      "side": "LONG",
+      "size": 30950.82,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
+      "leverage": 20,
+      "unrealized_pnl": -438839.935238,
+      "notional_usdt": 1705049.72,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0x45d26f28196d226497130c4bac709d808fed4029",
+      "side": "SHORT",
+      "size": 29220.0,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
+      "leverage": 20,
+      "unrealized_pnl": 1116396.81949,
+      "notional_usdt": 1609700.58,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "binance",
@@ -128,99 +206,97 @@
       "side": "LONG",
       "size": 28564.41,
       "mark_price": 76.4776351,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
       "unrealized_pnl": 3813.7380679,
-      "notional_usdt": 2184538.52
-    },
-    {
-      "exchange": "hyperliquid",
-      "account_id": "0x77662182fbcc368f94a1dcfd55cacffc1ec10471",
-      "side": "SHORT",
-      "size": 36085.92,
-      "mark_price": 55.493,
-      "leverage": 20,
-      "unrealized_pnl": 11812.53593,
-      "notional_usdt": 2002515.96
-    },
-    {
-      "exchange": "okx",
-      "account_id": "91CCB52B97C20FA2",
-      "side": "LONG",
-      "size": 35327.41,
-      "mark_price": 55.48,
-      "leverage": 10,
-      "unrealized_pnl": -96687.0233,
-      "notional_usdt": 1959964.71
-    },
-    {
-      "exchange": "hyperliquid",
-      "account_id": "0x45d26f28196d226497130c4bac709d808fed4029",
-      "side": "SHORT",
-      "size": 29220,
-      "mark_price": 55.535,
-      "leverage": 20,
-      "unrealized_pnl": 1103043.27949,
-      "notional_usdt": 1622732.7
-    },
-    {
-      "exchange": "hyperliquid",
-      "account_id": "0x2beb240185b37c2f280d3e7d71cb9f3eeb2cfea0",
-      "side": "LONG",
-      "size": 28204.78,
-      "mark_price": 55.664,
-      "leverage": 20,
-      "unrealized_pnl": -4737.594803,
-      "notional_usdt": 1569990.87
+      "notional_usdt": 1573584.78,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xb1ec7febea4f841d525785955b7fe0e812d6e86a",
       "side": "SHORT",
       "size": 26580.3,
-      "mark_price": 55.485,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": 149902.389757,
-      "notional_usdt": 1474807.95
-    },
-    {
-      "exchange": "binance",
-      "account_id": "5002917326304805120",
-      "side": "LONG",
-      "size": 18888,
-      "mark_price": 75.90444006,
-      "leverage": 20,
-      "unrealized_pnl": -13660.24206816,
-      "notional_usdt": 1433683.06
+      "unrealized_pnl": 161119.276357,
+      "notional_usdt": 1464282.15,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x83b60765df7af084b81bfa5245fee7fdc172e049",
       "side": "LONG",
       "size": 25050.45,
-      "mark_price": 55.487,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": -614544.77176,
-      "notional_usdt": 1389974.32
+      "unrealized_pnl": -625291.41481,
+      "notional_usdt": 1380004.24,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xbfc79c444c41a74516bf31237ebf586a231480b4",
       "side": "SHORT",
-      "size": 20000,
-      "mark_price": 55.487,
+      "size": 20000.0,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": 609794.495397,
-      "notional_usdt": 1109740
+      "unrealized_pnl": 618354.495397,
+      "notional_usdt": 1101780.0,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "binance",
+      "account_id": "5002917326304805120",
+      "side": "LONG",
+      "size": 18888.0,
+      "mark_price": 75.90444006,
+      "reference_price_usdt": 55.089,
+      "leverage": 20,
+      "unrealized_pnl": -13660.24206816,
+      "notional_usdt": 1040521.03,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x3fc56e944aa7b1594c85861b2d46a07f82a2c0c1",
       "side": "SHORT",
-      "size": 18000,
-      "mark_price": 55.558,
+      "size": 18000.0,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": 768959.858619,
-      "notional_usdt": 1000044
+      "unrealized_pnl": 777941.858619,
+      "notional_usdt": 991602.0,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0x3440f23a87f1950e7a88cd248fd270e92d1132c5",
+      "side": "SHORT",
+      "size": 15831.82,
+      "mark_price": 55.067,
+      "reference_price_usdt": 55.089,
+      "leverage": 20,
+      "unrealized_pnl": 530980.002521,
+      "notional_usdt": 872159.13,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "binance",
@@ -228,19 +304,40 @@
       "side": "LONG",
       "size": 13237.46,
       "mark_price": 74.94,
+      "reference_price_usdt": 55.089,
       "leverage": 50,
       "unrealized_pnl": -6660.4102608,
-      "notional_usdt": 992015.25
+      "notional_usdt": 729238.43,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xb4a3349619ff3da514b42bd7a124947aaf2b9210",
       "side": "SHORT",
-      "size": 10000,
-      "mark_price": 55.485,
+      "size": 10000.0,
+      "mark_price": 55.089,
+      "reference_price_usdt": 55.089,
       "leverage": 20,
-      "unrealized_pnl": 9865.59802,
-      "notional_usdt": 554850
+      "unrealized_pnl": 14137.59802,
+      "notional_usdt": 550890.0,
+      "first_seen": "2026-12-15T08:30:00Z",
+      "last_seen": "2026-12-15T08:30:00Z",
+      "status": "qualified"
+    }
+  ],
+  "removed_accounts": [
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0x2beb240185b37c2f280d3e7d71cb9f3eeb2cfea0",
+      "side": "LONG",
+      "size": 5657.45,
+      "mark_price": 55.664,
+      "reference_price_usdt": 55.089,
+      "notional_usdt": 311663.26,
+      "removed_at": "2026-12-15T08:30:00Z",
+      "reason": "低于门槛"
     }
   ]
 }
