@@ -21,10 +21,9 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 WORKFLOW = "whale-monitor.yml"
@@ -44,21 +43,28 @@ def load_token():
 
 
 def call(token, method, path, payload=None):
-    data = json.dumps(payload).encode() if payload is not None else None
-    req = urllib.request.Request(
-        API + path, data=data, method=method,
-        headers={"Authorization": f"Bearer {token}",
-                 "Accept": "application/vnd.github+json",
-                 "X-GitHub-Api-Version": "2022-11-28",
-                 "User-Agent": "sol-coin-trigger/1.0",
-                 **({"Content-Type": "application/json"} if payload is not None else {})})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read().decode("utf-8")
+    # curl is used instead of urllib: it proved much more reliable than
+    # urllib for api.github.com on this network (connection resets).
+    cmd = ["curl", "-sS", "-m", "30", "-X", method, API + path, "-w", "\n%{http_code}",
+           "-H", f"Authorization: Bearer {token}",
+           "-H", "Accept: application/vnd.github+json",
+           "-H", "X-GitHub-Api-Version: 2022-11-28",
+           "-H", "User-Agent: sol-coin-trigger/1.0"]
+    if payload is not None:
+        cmd += ["-H", "Content-Type: application/json", "-d", json.dumps(payload)]
+    last = None
+    for attempt in range(4):
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0 and "\n" in r.stdout:
+            body, code = r.stdout.rsplit("\n", 1)
+            code = int(code)
+            if code >= 400:
+                print(f"HTTP {code} {body[:500]}", file=sys.stderr)
+                sys.exit(1)
             return json.loads(body) if body.strip() else {}
-    except urllib.error.HTTPError as e:
-        print(f"HTTP {e.code} {e.read().decode('utf-8', 'replace')[:500]}", file=sys.stderr)
-        raise
+        last = (r.stdout[:200], r.stderr[:200])
+        time.sleep(3 * (attempt + 1))
+    sys.exit(f"request failed {method} {path}: {last}")
 
 
 def main():
