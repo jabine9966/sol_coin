@@ -1,13 +1,13 @@
 {
-  "schema_version": 1,
-  "purpose": "SOL perpetual whale account registry baseline from TraderSpy open positions",
+  "schema_version": 2,
+  "purpose": "SOL perpetual open whale positions baseline from TraderSpy",
   "threshold": {
     "metric": "position_notional_usdt",
     "operator": ">",
     "value": 500000
   },
   "notional_calculation": "size * mark_price",
-  "scanned_at": "2026-12-15T09:41:00+08:00",
+  "scan_date": "2026-12-15",
   "scan_scope": {
     "symbol": "SOL",
     "status": "open",
@@ -17,245 +17,259 @@
       "bybit",
       "okx"
     ],
-    "records_scanned": 96
+    "records_scanned": 97
   },
-  "qualifying_position_rows": 23,
+  "qualifying_position_rows": 24,
+  "long_position_rows": 14,
+  "short_position_rows": 10,
+  "aggregate_notional_usdt": 87841495.7,
   "caveats": [
-    "TraderSpy trader/account identifiers are not necessarily on-chain wallet addresses.",
-    "A trader may have multiple position rows; deduplicate by exchange + account_id when building account-level views.",
-    "Snapshot is a baseline only; subsequent scans are required to detect changes.",
-    "Some Binance mark prices in the feed differ materially from the contemporaneous SOL mark price; validate freshness before relying on those notional values."
+    "Hyperliquid account_id values are wallet addresses; Binance and OKX identifiers are TraderSpy trader/account IDs, not on-chain wallet addresses.",
+    "Rows represent positions; deduplicate by exchange + account_id before account-level aggregation.",
+    "Notional uses each returned row's mark_price. Mark prices vary materially across records and have not been normalized.",
+    "unrealized_pnl is copied from TraderSpy response and is not realized profit or loss.",
+    "Snapshot is static; subsequent scans are required to detect position changes."
   ],
   "accounts": [
     {
       "exchange": "hyperliquid",
-      "account_id": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
-      "side": "SHORT",
-      "symbol": "SOL",
-      "size": 245000.19,
-      "mark_price": 55.478,
-      "notional_usdt": 13592120.54,
-      "last_event": "partial_close"
+      "account_id": "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74",
+      "side": "LONG",
+      "size": 383265.08,
+      "mark_price": 55.46,
+      "leverage": 3,
+      "unrealized_pnl": -5761620.72938,
+      "notional_usdt": 21255881.34
     },
     {
       "exchange": "hyperliquid",
-      "account_id": "0xe81309ec9b79309e4d108ae3a92d1aa618cd6d74",
-      "side": "LONG",
-      "symbol": "SOL",
-      "size": 383265.08,
-      "mark_price": 55.471,
-      "notional_usdt": 21260097.25,
-      "last_event": null
+      "account_id": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
+      "side": "SHORT",
+      "size": 245000.19,
+      "mark_price": 55.558,
+      "leverage": 20,
+      "unrealized_pnl": 9954798.077102,
+      "notional_usdt": 13611720.56
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x9c89f595f5515609ad61f6fda94beff85ae6600e",
       "side": "LONG",
-      "symbol": "SOL",
       "size": 189472.5,
-      "mark_price": 55.415,
-      "notional_usdt": 10499618.59,
-      "last_event": "increase"
+      "mark_price": 55.487,
+      "leverage": 20,
+      "unrealized_pnl": -11315754.65362,
+      "notional_usdt": 10513260.61
     },
     {
       "exchange": "binance",
       "account_id": "4988436858904400384",
       "side": "LONG",
-      "symbol": "SOLUSDT",
       "size": 58239.04,
       "mark_price": 104.09,
-      "notional_usdt": 6062101.67,
-      "last_event": null
+      "leverage": 10,
+      "unrealized_pnl": -422068.64225549,
+      "notional_usdt": 6062101.67
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xb581d667c53fd8a50bf7ffd817be0e62daa16f4f",
       "side": "LONG",
-      "symbol": "SOL",
       "size": 100000,
-      "mark_price": 55.451,
-      "notional_usdt": 5545100,
-      "last_event": "increase"
-    },
-    {
-      "exchange": "binance",
-      "account_id": "4856182578775743744",
-      "side": "LONG",
-      "symbol": "SOLUSDT",
-      "size": 28564.41,
-      "mark_price": 76.4776351,
-      "notional_usdt": 2184538.52,
-      "last_event": null
+      "mark_price": 55.53,
+      "leverage": 3,
+      "unrealized_pnl": -5727709.14355,
+      "notional_usdt": 5553000
     },
     {
       "exchange": "hyperliquid",
-      "account_id": "0x45d26f28196d226497130c4bac709d808fed4029",
+      "account_id": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
       "side": "SHORT",
-      "symbol": "SOL",
-      "size": 29220,
-      "mark_price": 55.483,
-      "notional_usdt": 1621213.26,
-      "last_event": "increase"
+      "size": 73853.5,
+      "mark_price": 55.544,
+      "leverage": 20,
+      "unrealized_pnl": 1694830.465849,
+      "notional_usdt": 4102118.8
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xc26cbb6483229e0d0f9a1cab675271eda535b8f4",
       "side": "LONG",
-      "symbol": "SOL",
       "size": 46391.57,
-      "mark_price": 55.472,
-      "notional_usdt": 2573433.17,
-      "last_event": "increase"
+      "mark_price": 55.673,
+      "leverage": 2,
+      "unrealized_pnl": -126267.981106,
+      "notional_usdt": 2582757.88
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x99466e1f59811cce3f71a8fa8bf3430ec367f6b9",
       "side": "LONG",
-      "symbol": "SOL",
       "size": 45950.82,
-      "mark_price": 55.405,
-      "notional_usdt": 2545905.18,
-      "last_event": null
+      "mark_price": 55.64,
+      "leverage": 20,
+      "unrealized_pnl": -625786.785799,
+      "notional_usdt": 2556703.62
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x2d23b731e5f04996a2dfdbe434c7d922afdb5e00",
       "side": "SHORT",
-      "symbol": "SOL",
       "size": 43056.15,
-      "mark_price": 55.475,
-      "notional_usdt": 2388539.92,
-      "last_event": "increase"
+      "mark_price": 55.558,
+      "leverage": 20,
+      "unrealized_pnl": 195417.66202,
+      "notional_usdt": 2392113.58
+    },
+    {
+      "exchange": "binance",
+      "account_id": "4856182578775743744",
+      "side": "LONG",
+      "size": 28564.41,
+      "mark_price": 76.4776351,
+      "leverage": 20,
+      "unrealized_pnl": 3813.7380679,
+      "notional_usdt": 2184538.52
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x77662182fbcc368f94a1dcfd55cacffc1ec10471",
       "side": "SHORT",
-      "symbol": "SOL",
       "size": 36085.92,
-      "mark_price": 55.575,
-      "notional_usdt": 2005475,
-      "last_event": "increase"
+      "mark_price": 55.493,
+      "leverage": 20,
+      "unrealized_pnl": 11812.53593,
+      "notional_usdt": 2002515.96
     },
     {
       "exchange": "okx",
       "account_id": "91CCB52B97C20FA2",
       "side": "LONG",
-      "symbol": "SOLUSDT",
       "size": 35327.41,
       "mark_price": 55.48,
-      "notional_usdt": 1959964.71,
-      "last_event": "increase"
+      "leverage": 10,
+      "unrealized_pnl": -96687.0233,
+      "notional_usdt": 1959964.71
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0x45d26f28196d226497130c4bac709d808fed4029",
+      "side": "SHORT",
+      "size": 29220,
+      "mark_price": 55.535,
+      "leverage": 20,
+      "unrealized_pnl": 1103043.27949,
+      "notional_usdt": 1622732.7
+    },
+    {
+      "exchange": "hyperliquid",
+      "account_id": "0x2beb240185b37c2f280d3e7d71cb9f3eeb2cfea0",
+      "side": "LONG",
+      "size": 28204.78,
+      "mark_price": 55.664,
+      "leverage": 20,
+      "unrealized_pnl": -4737.594803,
+      "notional_usdt": 1569990.87
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xb1ec7febea4f841d525785955b7fe0e812d6e86a",
       "side": "SHORT",
-      "symbol": "SOL",
       "size": 26580.3,
-      "mark_price": 55.501,
-      "notional_usdt": 1475233.23,
-      "last_event": null
-    },
-    {
-      "exchange": "hyperliquid",
-      "account_id": "0x3440f23a87f1950e7a88cd248fd270e92d1132c5",
-      "side": "SHORT",
-      "symbol": "SOL",
-      "size": 15831.82,
-      "mark_price": 55.415,
-      "notional_usdt": 877320.31,
-      "last_event": "increase"
+      "mark_price": 55.485,
+      "leverage": 20,
+      "unrealized_pnl": 149902.389757,
+      "notional_usdt": 1474807.95
     },
     {
       "exchange": "binance",
       "account_id": "5002917326304805120",
       "side": "LONG",
-      "symbol": "SOLUSDT",
       "size": 18888,
       "mark_price": 75.90444006,
-      "notional_usdt": 1433683.06,
-      "last_event": "increase"
+      "leverage": 20,
+      "unrealized_pnl": -13660.24206816,
+      "notional_usdt": 1433683.06
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x83b60765df7af084b81bfa5245fee7fdc172e049",
       "side": "LONG",
-      "symbol": "SOL",
       "size": 25050.45,
-      "mark_price": 55.415,
-      "notional_usdt": 1388170.69,
-      "last_event": "increase"
+      "mark_price": 55.487,
+      "leverage": 20,
+      "unrealized_pnl": -614544.77176,
+      "notional_usdt": 1389974.32
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xbfc79c444c41a74516bf31237ebf586a231480b4",
       "side": "SHORT",
-      "symbol": "SOL",
       "size": 20000,
-      "mark_price": 55.415,
-      "notional_usdt": 1108300,
-      "last_event": null
+      "mark_price": 55.487,
+      "leverage": 20,
+      "unrealized_pnl": 609794.495397,
+      "notional_usdt": 1109740
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0x3fc56e944aa7b1594c85861b2d46a07f82a2c0c1",
       "side": "SHORT",
-      "symbol": "SOL",
       "size": 18000,
-      "mark_price": 55.472,
-      "notional_usdt": 998496,
-      "last_event": null
+      "mark_price": 55.558,
+      "leverage": 20,
+      "unrealized_pnl": 768959.858619,
+      "notional_usdt": 1000044
     },
     {
       "exchange": "binance",
       "account_id": "5173982967437886465",
       "side": "LONG",
-      "symbol": "SOLUSDT",
       "size": 13237.46,
       "mark_price": 74.94,
-      "notional_usdt": 992015.25,
-      "last_event": null
+      "leverage": 50,
+      "unrealized_pnl": -6660.4102608,
+      "notional_usdt": 992015.25
     },
     {
       "exchange": "binance",
       "account_id": "4861739502134054400",
       "side": "SHORT",
-      "symbol": "SOLUSDT",
       "size": 8420.08,
       "mark_price": 82.88,
-      "notional_usdt": 697856.23,
-      "last_event": null
+      "leverage": 50,
+      "unrealized_pnl": 907.84965756,
+      "notional_usdt": 697856.23
     },
     {
       "exchange": "binance",
       "account_id": "4656258462790739456",
       "side": "LONG",
-      "symbol": "SOLUSDT",
       "size": 7438,
       "mark_price": 89.38,
-      "notional_usdt": 664808.44,
-      "last_event": null
-    },
-    {
-      "exchange": "binance",
-      "account_id": "5283295835373227521",
-      "side": "LONG",
-      "symbol": "SOLUSDT",
-      "size": 6806.27,
-      "mark_price": 81.44190993,
-      "notional_usdt": 554315.63,
-      "last_event": "increase"
+      "leverage": 5,
+      "unrealized_pnl": 96619.62,
+      "notional_usdt": 664808.44
     },
     {
       "exchange": "hyperliquid",
       "account_id": "0xb4a3349619ff3da514b42bd7a124947aaf2b9210",
       "side": "SHORT",
-      "symbol": "SOL",
       "size": 10000,
-      "mark_price": 55.501,
-      "notional_usdt": 555010,
-      "last_event": null
+      "mark_price": 55.485,
+      "leverage": 20,
+      "unrealized_pnl": 9865.59802,
+      "notional_usdt": 554850
+    },
+    {
+      "exchange": "binance",
+      "account_id": "5283295835373227521",
+      "side": "LONG",
+      "size": 6806.27,
+      "mark_price": 81.44190993,
+      "leverage": 25,
+      "unrealized_pnl": -121807.14365946,
+      "notional_usdt": 554315.63
     }
   ]
 }
