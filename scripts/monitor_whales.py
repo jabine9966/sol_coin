@@ -241,8 +241,10 @@ def write_readme(snapshot, registry, history):
     out.append("| 4h | 4 的倍数整点 :00 | `0 */4 * * *` |")
     out.append("| 8h | 8 的倍数整点 :00 | `0 */8 * * *` |")
     out.append("")
-    out.append("说明：仓库只有一个工作流（每 30 分钟触发），脚本按对齐时间判断哪些较长周期同时到期，"
-               "避免同一点多工作流并发提交冲突。8 小时的边界同时包含 30m/2h/4h/8h 四个标签。\n")
+    out.append("说明：仓库有两个工作流——手动触发工作流 `whale-monitor.yml`"
+               "（可在 Actions 页面或用 scripts/trigger_workflow.py 手动触发）与定时工作流 "
+               "`whale-monitor-schedule.yml`（每 30 分钟在 :00/:30 自动执行）。脚本按对齐时间判断哪些较长周期同时到期，"
+               "避免同一点并发提交冲突。8 小时的边界同时包含 30m/2h/4h/8h 四个标签。\n")
 
     out.append("## 当前巨鲸列表\n")
     out.append(f"- 生成时间（对齐）：{snapshot['aligned_time']}；参考 SOL 价格：{ref} USDT；"

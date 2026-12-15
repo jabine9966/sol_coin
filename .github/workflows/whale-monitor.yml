@@ -1,17 +1,18 @@
-name: SOL Whale Watch
+name: SOL Whale Watch (Manual)
 
+# Manual-trigger workflow (retained): run on demand from the Actions tab
+# or via scripts/trigger_workflow.py. The separate scheduled workflow
+# whale-monitor-schedule.yml runs automatically every 30 minutes.
+#
 # Cycles are aligned to whole clock times (UTC):
 #   30m -> every hour at :00 and :30   (cron 0,30 * * * *)
 #   2h  -> minute 00 of even hours     (cron 0 */2 * * *)
 #   4h  -> minute 00 of hours % 4 == 0 (cron 0 */4 * * *)
 #   8h  -> minute 00 of hours % 8 == 0 (cron 0 */8 * * *)
-# A single workflow fires every 30 minutes; scripts/monitor_whales.py floors
-# the actual start time to the nearest :00/:30 boundary and tags which cycles
-# are due, which avoids concurrent commits when several cycles coincide.
+# scripts/monitor_whales.py floors the actual start time to the nearest
+# :00/:30 boundary and tags which cycles are due.
 
 on:
-  schedule:
-    - cron: "0,30 * * * *"
   workflow_dispatch:
     inputs:
       mode:
