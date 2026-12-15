@@ -19,16 +19,17 @@
     ],
     "records_scanned": 97
   },
-  "qualifying_position_rows": 24,
-  "long_position_rows": 14,
-  "short_position_rows": 10,
-  "aggregate_notional_usdt": 87841495.7,
+  "qualifying_position_rows": 21,
+  "long_position_rows": 12,
+  "short_position_rows": 9,
+  "aggregate_notional_usdt": 85924515.4,
   "caveats": [
     "Hyperliquid account_id values are wallet addresses; Binance and OKX identifiers are TraderSpy trader/account IDs, not on-chain wallet addresses.",
     "Rows represent positions; deduplicate by exchange + account_id before account-level aggregation.",
     "Notional uses each returned row's mark_price. Mark prices vary materially across records and have not been normalized.",
     "unrealized_pnl is copied from TraderSpy response and is not realized profit or loss.",
-    "Snapshot is static; subsequent scans are required to detect position changes."
+    "Snapshot is static; subsequent scans are required to detect position changes.",
+    "2026-12-15 recheck with TraderSpy REST API + Hyperliquid public API: 3 Binance rows (4861739502134054400, 4656258462790739456, 5283295835373227521) removed because their notional at the current SOL price (~55 USDT) fell below 500,000 USDT; their stored mark_price values (82.88 / 89.38 / 81.44) are stale vs the current market. Remaining notionals keep the original per-row mark_price basis; aggregate_notional_usdt is the sum of remaining stored notionals."
   ],
   "accounts": [
     {
@@ -232,26 +233,6 @@
       "notional_usdt": 992015.25
     },
     {
-      "exchange": "binance",
-      "account_id": "4861739502134054400",
-      "side": "SHORT",
-      "size": 8420.08,
-      "mark_price": 82.88,
-      "leverage": 50,
-      "unrealized_pnl": 907.84965756,
-      "notional_usdt": 697856.23
-    },
-    {
-      "exchange": "binance",
-      "account_id": "4656258462790739456",
-      "side": "LONG",
-      "size": 7438,
-      "mark_price": 89.38,
-      "leverage": 5,
-      "unrealized_pnl": 96619.62,
-      "notional_usdt": 664808.44
-    },
-    {
       "exchange": "hyperliquid",
       "account_id": "0xb4a3349619ff3da514b42bd7a124947aaf2b9210",
       "side": "SHORT",
@@ -260,16 +241,6 @@
       "leverage": 20,
       "unrealized_pnl": 9865.59802,
       "notional_usdt": 554850
-    },
-    {
-      "exchange": "binance",
-      "account_id": "5283295835373227521",
-      "side": "LONG",
-      "size": 6806.27,
-      "mark_price": 81.44190993,
-      "leverage": 25,
-      "unrealized_pnl": -121807.14365946,
-      "notional_usdt": 554315.63
     }
   ]
 }
