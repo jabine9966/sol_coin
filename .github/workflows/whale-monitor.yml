@@ -75,5 +75,5 @@ jobs:
             exit 0
           fi
           TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-          git commit -m "whale-monitor: scan/monitor run ${TS} [skip ci]"
+          git commit -m "whale-monitor: scan/monitor run ${TS}"
           git push
