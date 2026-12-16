@@ -1,19 +1,21 @@
 name: SOL Whale Watch (Scheduled 30m)
 
-# Scheduled workflow: automatically executed every 30 minutes at aligned
-# clock boundaries (UTC :00 and :30, i.e. 30m is half of each hour).
+# Scheduled workflow: automatically executed every 30 minutes. The actual
+# cron fires at :07/:37 to avoid top-of-hour peak-load delays/drops;
 # scripts/monitor_whales.py floors the actual start time to the nearest
-# :00/:30 boundary and tags due cycles:
-#   30m -> every run (:00 and :30)
-#   2h  -> minute 00 of even hours
-#   4h  -> minute 00 of hours % 4 == 0
-#   8h  -> minute 00 of hours % 8 == 0
-# For on-demand runs use the manual workflow whale-monitor.yml
-# (Actions tab, or scripts/trigger_workflow.py).
+# aligned :00/:30 boundary (30m is half of each hour) and tags due cycles:
+#   30m -> every run (aligned :00 and :30)
+#   2h  -> aligned minute 00 of even hours
+#   4h  -> aligned minute 00 of hours % 4 == 0
+#   8h  -> aligned minute 00 of hours % 8 == 0
+# For on-demand parameterized runs use the manual workflow
+# whale-monitor.yml (Actions tab, or scripts/trigger_workflow.py).
+# Registered on the default branch (main) for scheduled execution.
 
 on:
   schedule:
-    - cron: "0,30 * * * *"
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
